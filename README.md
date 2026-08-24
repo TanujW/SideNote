@@ -19,6 +19,7 @@ SideNote is a plugin for [Obsidian](https://obsidian.md) that allows you to add 
   - Click any highlighted text in the editor to open the sidebar and highlight the corresponding comment
 - **Internal Link Support**: `[[WikiLinks]]` inside comment text are fully clickable and open the linked note
 - **Search Filter**: Filter comments in real time by typing in the search bar at the top of the sidebar (matches highlighted text and comment body; works in both Current File and All Notes views)
+- **Resolved Comment Filter**: Show or hide resolved comments from the checkbox below the sidebar search bar; the preference stays synchronized with the plugin setting ([issue #34](https://github.com/mofukuru/SideNote/issues/34))
 - **Inline Editing**: Add and edit comments directly in the sidebar via an inline textarea — no popup modal. `Cmd/Ctrl + Enter` saves, `Esc` cancels (both shown as an on-screen hint while editing).
 - **Quote Selection**: While editing a comment, click "Quote selection" to insert the text currently selected in the note as a blockquote at the cursor position
 - **Unsaved Changes Protection**: Canceling an edit with unsaved changes prompts a confirmation dialog so drafts are never discarded by accident
@@ -87,6 +88,7 @@ Type in the search bar at the top of the Side Note panel to filter comments in r
 - **Edit**: Click the `...` menu → Edit, or **double-click** the comment — an inline textarea opens in the sidebar. `Cmd/Ctrl + Enter` saves, `Esc` cancels. While editing, the note body remains freely selectable — select text and use "Quote selection" to insert it as a blockquote, or copy/paste it directly.
 - **Delete**: Click the `...` menu → Delete
 - **Collapse / Expand**: Click the chevron next to a comment's title to hide or show its body
+- **Show / Hide Resolved**: Use the checkbox below the search bar to include or exclude resolved comments
 - **Sort**: Change sort order in Settings → Comment sort order (by position or timestamp, ascending or descending)
 
 ### Settings

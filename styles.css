@@ -597,10 +597,26 @@
 /* View header */
 .sidenote-view-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
     padding: 4px 8px;
     border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sidenote-resolved-filter {
+    display: flex;
+    flex-basis: 100%;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: var(--font-ui-smaller);
+    cursor: pointer;
+    user-select: none;
+}
+
+.sidenote-resolved-filter input {
+    margin: 0;
 }
 
 .sidenote-search-input {

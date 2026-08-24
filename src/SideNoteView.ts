@@ -566,6 +566,25 @@ export class SideNoteView extends ItemView {
         searchInput.addEventListener('compositionend', () => { composing = false; applySearch(); });
         searchInput.addEventListener('input', () => { if (!composing) applySearch(); });
 
+        // Keep the sidebar control tied to the existing persisted setting so it
+        // remains synchronized with Settings → Side Note across plugin reloads.
+        const resolvedFilter = viewHeader.createEl("label", {
+            cls: "sidenote-resolved-filter",
+        });
+        const resolvedToggle = resolvedFilter.createEl("input", {
+            attr: { type: "checkbox" },
+        });
+        resolvedToggle.checked = this.plugin.settings.showResolvedComments;
+        resolvedFilter.createSpan({ text: "Show resolved comments" });
+
+        resolvedToggle.addEventListener("change", async () => {
+            // Save before rerendering so the replacement checkbox and settings
+            // page both read the newly selected value from the same source.
+            this.plugin.settings.showResolvedComments = resolvedToggle.checked;
+            await this.plugin.saveData();
+            this.renderComments();
+        });
+
         if (this.showAllNotes) {
             this.renderAllNotesView();
             return;
